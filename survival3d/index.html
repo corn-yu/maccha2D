@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>もちタピたちの3Dサバイバル</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<!-- ゲーム中の表示 -->
+<div id="bossBar" class="hidden"><span id="bossName">ボス</span><div id="bossFill"></div></div>
+<div id="hud" class="hidden">
+  <div id="hpBar"><div id="hpFill"></div><span id="hpText"></span></div>
+  <div id="xpBar"><div id="xpFill"></div></div>
+  <div id="info">Lv<b id="lvText">1</b>　⏱<b id="timeText">0:00</b>　たおした<b id="killText">0</b>　🪙<b id="coinHud">0</b></div>
+  <div id="bossInfo"></div>
+  <div id="dashInfo">スペース：ダッシュ <b id="dashText">OK</b>　F：とくぎ <b id="skillText">OK</b></div>
+</div>
+
+<!-- キャラとステージを選ぶ画面 -->
+<section id="menu" class="panel">
+  <h1>もちタピたちの3Dサバイバル</h1>
+  <p class="lead">キャラとステージをえらんでスタート！ おばけをけちらして強くなり、ボスをたおして宝箱をゲットしよう！</p>
+  <h2>キャラ</h2>
+  <div id="charList" class="cards"></div>
+  <h2>ステージ</h2>
+  <div id="stageList" class="cards"></div>
+  <h2>はじめから強くなる（🪙<b id="coinText">0</b>）</h2>
+  <div id="metaList" class="cards"></div>
+  <button id="startBtn" class="big">スタート</button>
+  <p class="help">そうさ：WASD/矢印キーで移動、マウスで視点、スペースでダッシュ、Fでキャラのとくぎ、Q/Eで視点回転。こうげきは自動！</p>
+</section>
+
+<!-- ストーリー -->
+<section id="story" class="panel hidden">
+  <h1 id="introTitle"></h1>
+  <div id="introText" class="lead"></div>
+  <button id="introBtn" class="big">すすむ</button>
+</section>
+<div id="banner" class="hidden"></div>
+
+<!-- レベルアップで強化をえらぶ画面 -->
+<section id="levelUp" class="panel hidden">
+  <h1 id="levelUpTitle">レベルアップ！</h1>
+  <p class="lead">ひとつえらんでね（数字キー 1・2・3 でもOK）</p>
+  <div id="upgradeList" class="cards"></div>
+</section>
+
+<!-- ポーズ画面 -->
+<section id="pause" class="panel hidden">
+  <h1>ひとやすみ</h1>
+  <p class="lead">クリックでつづき</p>
+</section>
+
+<!-- クリア・ゲームオーバー画面 -->
+<section id="result" class="panel hidden">
+  <h1 id="resultTitle"></h1>
+  <p class="lead" id="resultText"></p>
+  <button id="retryBtn" class="big">もういちど</button>
+  <button id="menuBtn" class="big sub">えらびなおす</button>
+</section>
+
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
